@@ -3,20 +3,25 @@ from memory import save_memory, get_user_info
 
 def executor(decision, user_input, memory):
 
-    if decision == "GET_PRICE":
+    intent = decision.get("intent")
+    entities = decision.get("entities", {})
+    confidence = decision.get("confidence", 0.0)
+
+    # ---------- قیمت ----------
+    if intent == "GET_PRICE":
         return "💰 قیمت"
 
-    elif decision == "GET_NEWS":
+    # ---------- خبر ----------
+    elif intent == "GET_NEWS":
         return "📰 خبر"
 
-    elif decision == "SAVE_USER_INFO":
+    # ---------- ذخیره اطلاعات کاربر ----------
+    elif intent == "SAVE_USER_INFO":
 
-        parts = user_input.split()
+        name = entities.get("name")
 
-        if len(parts) < 3:
-            return "❌ اسم پیدا نشد."
-
-        name = parts[2]
+        if not name:
+            return "❌ اسم کاربر مشخص نیست."
 
         if "user" not in memory:
             memory["user"] = {}
@@ -27,15 +32,16 @@ def executor(decision, user_input, memory):
 
         return f"✅ خوشبختم {name}، اسمت ذخیره شد."
 
-    elif decision == "GET_USER_INFO":
+    # ---------- گرفتن اطلاعات کاربر ----------
+    elif intent == "GET_USER_INFO":
 
         name = get_user_info(memory, "name")
 
         if name:
             return f"👤 اسم شما {name} است."
 
-        else:
-            return "❌ هنوز اسم شما را نمی‌دانم."
+        return "❌ هنوز اسم شما را نمی‌دانم."
 
+    # ---------- ناشناخته ----------
     else:
         return "UNKNOWN"

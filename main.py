@@ -1,12 +1,15 @@
 from planner import planner
 from executor import executor
 from memory import load_memory, save_memory
-# ---- Main Program ----
+
+
+# ---------- Main Program ----------
 
 memory = load_memory()
 
 print("🎯 Goal:", memory.get("goal"))
 print("🧠 Skills:", memory.get("skills"))
+
 
 while True:
 
@@ -16,13 +19,19 @@ while True:
         print("👋 خداحافظ!")
         break
 
+    # ---------- Planner ----------
     decision = planner(user_input, memory)
-    print("Planner Decision:", decision)
 
+    print("🧠 Planner Decision:")
+    print(decision)
+
+    # ---------- Executor ----------
     result = executor(decision, user_input, memory)
-    print("Executor Result:", result)
 
+    print("⚙️ Executor Result:", result)
+
+    # ---------- Memory / History ----------
     memory["history"].append(user_input)
     save_memory(memory)
 
-    print("آخرین درخواست ذخیره شد.")
+    print("💾 آخرین درخواست ذخیره شد.")
